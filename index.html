@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Search Filter</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            padding: 50px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .search-container {
+            width: 100%;
+            max-width: 500px;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e2e8f0;
+        }
+
+        h2 {
+            font-size: 24px;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        /* Search Input Box Styling */
+        .search-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 16px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+            transition: all 0.2s ease;
+            background-color: #f8fafc;
+        }
+
+        .search-bar:focus {
+            background-color: #ffffff;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Results List View Items Component */
+        .results-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .list-item {
+            padding: 14px 16px;
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 500;
+            color: #334155;
+            transition: all 0.2s;
+        }
+
+        .list-item:hover {
+            background-color: #f8fafc;
+            border-color: #cbd5e1;
+            transform: translateX(2px);
+        }
+
+        /* Empty State Graphic Alert Banner */
+        .no-results {
+            text-align: center;
+            padding: 30px 10px;
+            color: #94a3b8;
+            font-size: 15px;
+            display: none;
+            border: 2px dashed #e2e8f0;
+            border-radius: 8px;
+        }
+
+        /* Dynamic matching text highlights generated via JS */
+        mark {
+            background-color: #fef08a;
+            color: #854d0e;
+            padding: 0 2px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="search-container">
+        <h2>Live Document Directory</h2>
+        <p class="subtitle">Type below to filter through team documentation instantly.</p>
+
+        <div class="search-wrapper">
+            <input type="text" id="search-input" class="search-bar" placeholder="Search topics, syntax, guides...">
+        </div>
+
+        <div class="no-results" id="empty-state-notice">No documentation matches your search term.</div>
+        
+        <ul class="results-list" id="directory-list">
+            <li class="list-item">Introduction to JavaScript Promises</li>
+            <li class="list-item">Advanced CSS Grid Layout Architectures</li>
+            <li class="list-item">React State Management Best Practices</li>
+            <li class="list-item">Setting up Node.js with Express Middleware</li>
+            <li class="list-item">Optimizing Webpack Asset Pipeline Performance</li>
+            <li class="list-item">Getting Started with TypeScript Decorators</li>
+            <li class="list-item">HTML5 Semantic Element Layout Conventions</li>
+        </ul>
+    </div>
+
+    <script src="search.js"></script>
+</body>
+</html>
